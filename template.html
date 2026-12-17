@@ -1,0 +1,232 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenya Health Data Dashboard: national trends and county gaps</title>
+<meta name="description" content="Kenya's national health trends (WHO) and county maternal and child health indicators (KDHS 2022), analysed in Python.">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface-1: #ffffff;
+    --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+    --series-1: #257de0; --ref: #191919;
+    --good: #006c10; --bad: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface-1: #191919;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+      --series-1: #338ced; --ref: #efefef;
+      --good: #53c556; --bad: #eb6263;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { background: var(--page); color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; min-height: 100vh; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--text-secondary); max-width: 820px; }
+  h2 { font-size: 18px; margin: 34px 0 4px; }
+  .lede { color: var(--text-secondary); margin: 0 0 14px; max-width: 860px; }
+  .card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
+  .tile .k { color: var(--text-secondary); font-size: 13px; }
+  .tile .v { font-size: 30px; font-weight: 650; margin: 2px 0; }
+  .tile .u { color: var(--text-secondary); font-size: 12px; }
+  .tile .d { font-size: 13px; margin-top: 6px; }
+  .d.good { color: var(--good); } .d.bad { color: var(--bad); } .d.flat { color: var(--text-secondary); }
+  .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  .chart { width: 100%; height: 240px; }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--axis);
+    background: var(--surface-1); color: var(--text-primary); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  details summary { cursor: pointer; color: var(--text-secondary); margin: 10px 0; }
+  .note { color: var(--text-secondary); font-size: 13px; }
+  footer { margin-top: 40px; color: var(--text-secondary); font-size: 13px; }
+  a { color: var(--series-1); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--axis); font-size: 12px; margin: 1px 2px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+
+<header>
+  <h1>Kenya Health Data Dashboard</h1>
+  <p>Where Kenya's health indicators are heading nationally, and which counties are furthest behind on maternal and child health.
+  Built in Python from open WHO and Demographic and Health Survey data.</p>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<h2>National trends</h2>
+<p class="lede">WHO Global Health Observatory estimates for Kenya. The annual change is the average percentage change over the last ten
+years, from a least squares fit on the log scale, with its 95% confidence interval.</p>
+<div class="grid5" id="trends"></div>
+
+<h2>County picture, KDHS 2022</h2>
+<p class="lede">Kenya Demographic and Health Survey 2022 estimates for all 47 counties. Darker counties have higher values.
+For stunting a higher value is worse; for the other indicators a higher value is better.</p>
+<div class="controls">
+  <label for="ind">Indicator</label>
+  <select id="ind"></select>
+  <span class="note" id="indnote"></span>
+</div>
+<div class="two">
+  <div class="card"><div id="map" style="height:780px"></div></div>
+  <div class="card"><div id="rank" style="height:780px"></div></div>
+</div>
+<details class="card" style="margin-top:12px">
+  <summary>Show all county values as a table</summary>
+  <div id="table"></div>
+</details>
+
+<h2>How the indicators move together</h2>
+<p class="lede">Correlation between indicators across the 47 counties (Pearson r). Counties with more antenatal care also tend to have more
+skilled births and vaccinated children, and less stunting.</p>
+<div class="two">
+  <div class="card"><div id="corr" style="height:420px"></div></div>
+  <div class="card">
+    <h3 style="margin:2px 0 6px;font-size:15px">Counties behind the national figure on 3 or more of the 5 indicators</h3>
+    <div id="priority"></div>
+  </div>
+</div>
+
+<h2>Method and sources</h2>
+<div class="card note">
+  <p><b>Data.</b> National series: WHO Global Health Observatory OData API (malaria incidence, TB incidence, under-5 mortality,
+  maternal mortality ratio, DTP3 coverage). County estimates: The DHS Program API, Kenya DHS 2022, subnational breakdown; antenatal care
+  and skilled birth attendance use births in the two years before the survey. County boundaries: geoBoundaries (gbOpen, ADM1), public domain.</p>
+  <p><b>Analysis.</b> Python standard library only (no third party analysis packages): data download, cleaning, matching DHS county names to
+  boundary names, log linear trend estimation with confidence intervals, Pearson correlations and a simple gap rule against the national value.
+  Survey estimates carry sampling error that this page does not show; small county differences should not be over read.</p>
+  <p><b>Code.</b> The full pipeline (fetch, analyse, build) is in this repository and reruns with three commands.</p>
+</div>
+
+<footer>
+  Built by Simon Wanjohi, MBChB (University of Nairobi). Data last downloaded __BUILT__.
+</footer>
+
+</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const GEO = /*__GEO__*/null;
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const C = {
+  s1: css('--series-1'), text: css('--text-primary'), text2: css('--text-secondary'), grid: css('--grid'),
+  axis: css('--axis'), surface: css('--surface-1'), ref: css('--ref'), good: css('--good'), bad: css('--bad'),
+};
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+const SEQ = ['#cce3fd','#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac','#0e3d7e'];
+const DIV = [[0,'#dc3c3d'],[0.5, dark ? '#383838' : '#efefef'],[1,'#1b64be']];
+const fmt = (v, d=1) => Number(v).toLocaleString('en-GB', {maximumFractionDigits: d, minimumFractionDigits: d});
+const base = (extra={}) => Object.assign({
+  paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+  font: {family: 'system-ui, -apple-system, "Segoe UI", sans-serif', color: C.text2, size: 12},
+  margin: {l: 48, r: 12, t: 34, b: 30},
+  hoverlabel: {bgcolor: C.surface, bordercolor: C.axis, font: {color: C.text}},
+}, extra);
+const cfg = {displayModeBar: false, responsive: true};
+
+// ---------- KPI tiles
+const T = DATA.trends;
+document.getElementById('tiles').innerHTML = Object.values(T).map(t => {
+  const c = t.change, better = t.good === 'down' ? c.hi < 0 : c.lo > 0, worse = t.good === 'down' ? c.lo > 0 : c.hi < 0;
+  const cls = better ? 'good' : worse ? 'bad' : 'flat';
+  const word = better ? '✓ improving' : worse ? '✗ worsening' : '– no clear change';
+  return `<div class="card tile"><div class="k">${t.label}</div><div class="v">${fmt(t.latest)}</div>
+    <div class="u">${t.unit}, ${t.latest_year}</div>
+    <div class="d ${cls}">${word}: ${c.pct > 0 ? '+' : ''}${fmt(c.pct)}% a year (95% CI ${fmt(c.lo)} to ${fmt(c.hi)}), ${c.start} to ${c.end}</div></div>`;
+}).join('');
+
+// ---------- trend small multiples (one series each, own scale)
+const tr = document.getElementById('trends');
+Object.entries(T).forEach(([k, t]) => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = `<div class="chart" id="t_${k}"></div>`; tr.appendChild(card);
+  Plotly.newPlot(`t_${k}`, [{
+    x: t.years.filter(y => y >= 2000), y: t.values.filter((v, i) => t.years[i] >= 2000), type: 'scatter', mode: 'lines', line: {color: C.s1, width: 2},
+    hovertemplate: `%{x}: %{y:,.1f} ${t.unit}<extra></extra>`,
+  }], base({
+    title: {text: `${t.label} <span style="font-size:11px">(${t.unit})</span>`, font: {size: 13, color: C.text}, x: 0.02},
+    hovermode: 'x', xaxis: {showgrid: false, linecolor: C.axis, tickfont: {size: 11}, showspikes: true, spikecolor: C.axis, spikethickness: 1, spikedash: 'solid'},
+    yaxis: {gridcolor: C.grid, zeroline: false, rangemode: 'tozero', tickfont: {size: 11}},
+  }), cfg);
+});
+
+// ---------- county map, ranking and table
+const CI = DATA.counties, IND = CI.indicators, VAL = CI.values;
+const sel = document.getElementById('ind');
+sel.innerHTML = IND.map((m, i) => `<option value="${i}">${m.label} (%)</option>`).join('');
+const counties = Object.keys(VAL).sort();
+
+function draw(i) {
+  const m = IND[i], k = m.key, nat = m.national;
+  document.getElementById('indnote').textContent =
+    `Kenya: ${fmt(nat)}%. Range across counties: ${fmt(m.spread)} points. ${m.good === 'down' ? 'Lower is better.' : 'Higher is better.'}`;
+  const z = counties.map(c => VAL[c][k]);
+  Plotly.react('map', [{
+    type: 'choropleth', geojson: GEO, featureidkey: 'properties.name', locations: counties, z,
+    colorscale: SEQ.map((c, j) => [j / (SEQ.length - 1), c]),
+    marker: {line: {color: C.surface, width: 1}},
+    colorbar: {title: {text: '%', font: {color: C.text2}}, thickness: 10, len: 0.6, tickfont: {color: C.text2}, outlinewidth: 0},
+    hovertemplate: `<b>%{location}</b><br>${m.label}: %{z:.1f}%<br>Kenya: ${fmt(nat)}%<extra></extra>`,
+  }], base({margin: {l: 0, r: 0, t: 6, b: 0},
+    geo: {fitbounds: 'locations', visible: false, bgcolor: 'rgba(0,0,0,0)'}}), cfg);
+
+  const order = counties.slice().sort((a, b) => VAL[a][k] - VAL[b][k]);
+  Plotly.react('rank', [{
+    type: 'bar', orientation: 'h', y: order, x: order.map(c => VAL[c][k]),
+    marker: {color: C.s1, line: {color: C.surface, width: 1}},
+    hovertemplate: `<b>%{y}</b>: %{x:.1f}%<extra></extra>`,
+  }], base({
+    margin: {l: 110, r: 16, t: 30, b: 30}, bargap: 0.25,
+    title: {text: `${m.label}, by county`, font: {size: 13, color: C.text}, x: 0.02},
+    xaxis: {gridcolor: C.grid, zeroline: false, ticksuffix: '%', rangemode: 'tozero'},
+    yaxis: {tickfont: {size: 10, color: C.text2}, automargin: true, dtick: 1},
+    shapes: [{type: 'line', x0: nat, x1: nat, y0: -0.5, y1: order.length - 0.5, line: {color: C.ref, width: 1.5, dash: 'dot'}}],
+    annotations: [{x: nat, y: order.length - 0.5, yanchor: 'bottom', text: `Kenya ${fmt(nat)}%`, showarrow: false, font: {size: 11, color: C.text}}],
+  }), cfg);
+}
+sel.addEventListener('change', e => draw(+e.target.value));
+draw(0);
+
+document.getElementById('table').innerHTML = `<table><thead><tr><th>County</th>${IND.map(m => `<th class="num">${m.label} (%)</th>`).join('')}</tr></thead><tbody>
+  ${counties.map(c => `<tr><td>${c}</td>${IND.map(m => `<td class="num">${fmt(VAL[c][m.key])}</td>`).join('')}</tr>`).join('')}
+  <tr><td><b>Kenya</b></td>${IND.map(m => `<td class="num"><b>${fmt(m.national)}</b></td>`).join('')}</tr></tbody></table>`;
+
+// ---------- correlation heatmap
+const short = {fully_vaccinated: 'Fully vaccinated', anc4: 'ANC 4+', skilled_birth: 'Skilled birth', modern_fp: 'Modern FP', stunting: 'Stunting'};
+const keys = CI.corr.keys, M = CI.corr.matrix;
+Plotly.newPlot('corr', [{
+  type: 'heatmap', x: keys.map(k => short[k]), y: keys.map(k => short[k]), z: M, zmin: -1, zmax: 1,
+  colorscale: DIV, xgap: 2, ygap: 2, text: M.map(r => r.map(v => v.toFixed(2))), texttemplate: '%{text}',
+  textfont: {color: C.text, size: 12},
+  colorbar: {thickness: 10, len: 0.8, tickfont: {color: C.text2}, outlinewidth: 0},
+  hovertemplate: '%{y} vs %{x}: r = %{z:.2f}<extra></extra>',
+}], base({margin: {l: 100, r: 10, t: 10, b: 70}, yaxis: {autorange: 'reversed'}}), cfg);
+
+// ---------- priority counties
+const label = Object.fromEntries(IND.map(m => [m.key, short[m.key]]));
+document.getElementById('priority').innerHTML = `<table><thead><tr><th>County</th><th class="num">Behind on</th><th>Indicators</th></tr></thead><tbody>
+  ${CI.priority.map(p => `<tr><td>${p.county}</td><td class="num">${p.count} of 5</td><td>${p.behind.map(b => `<span class="pill">${label[b]}</span>`).join('')}</td></tr>`).join('')}
+  </tbody></table>`;
+</script>
+</body>
+</html>
+
+

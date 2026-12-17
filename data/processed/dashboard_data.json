@@ -1,0 +1,1123 @@
+{
+ "trends": {
+  "malaria_incidence": {
+   "label": "Malaria incidence",
+   "unit": "per 1,000 at risk",
+   "good": "down",
+   "years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "values": [
+    220.64,
+    242.76,
+    228.74,
+    222.44,
+    186.36,
+    139.37,
+    126.86,
+    96.05,
+    80.9,
+    78.83,
+    81.53,
+    83.99,
+    86.05,
+    86.77,
+    85.8,
+    82.56,
+    76.48,
+    75.64,
+    73.2,
+    71.7,
+    86.25,
+    91.91,
+    85.18,
+    76.51,
+    73.09,
+    74.72
+   ],
+   "latest_year": 2025,
+   "latest": 74.7,
+   "change": {
+    "pct": 0.2134830443642599,
+    "lo": -2.022732493050816,
+    "hi": 2.5007375631371564,
+    "start": 2016,
+    "end": 2025
+   }
+  },
+  "tb_incidence": {
+   "label": "TB incidence",
+   "unit": "per 100,000",
+   "good": "down",
+   "years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "values": [
+    451.0,
+    499.0,
+    534.0,
+    610.0,
+    634.0,
+    630.0,
+    646.0,
+    618.0,
+    564.0,
+    566.0,
+    531.0,
+    506.0,
+    471.0,
+    443.0,
+    423.0,
+    380.0,
+    348.0,
+    319.0,
+    292.0,
+    267.0,
+    247.0,
+    247.0,
+    239.0,
+    215.0,
+    208.0,
+    206.0
+   ],
+   "latest_year": 2025,
+   "latest": 206.0,
+   "change": {
+    "pct": -5.638117620197603,
+    "lo": -6.555093902559506,
+    "hi": -4.712143035653915,
+    "start": 2016,
+    "end": 2025
+   }
+  },
+  "under5_mortality": {
+   "label": "Under-5 mortality",
+   "unit": "per 1,000 live births",
+   "good": "down",
+   "years": [
+    1952,
+    1953,
+    1954,
+    1955,
+    1956,
+    1957,
+    1958,
+    1959,
+    1960,
+    1961,
+    1962,
+    1963,
+    1964,
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1975,
+    1976,
+    1977,
+    1978,
+    1979,
+    1980,
+    1981,
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "values": [
+    300.24,
+    283.62,
+    267.88,
+    253.5,
+    240.04,
+    227.75,
+    216.57,
+    206.41,
+    197.21,
+    189.07,
+    181.95,
+    175.84,
+    170.71,
+    166.59,
+    163.19,
+    160.01,
+    156.84,
+    153.57,
+    150.22,
+    146.75,
+    143.16,
+    139.28,
+    135.17,
+    130.99,
+    126.62,
+    122.21,
+    117.79,
+    113.54,
+    109.66,
+    105.97,
+    102.71,
+    99.83,
+    97.48,
+    95.85,
+    95.08,
+    95.21,
+    96.44,
+    98.59,
+    101.41,
+    104.41,
+    107.1,
+    108.98,
+    109.73,
+    109.33,
+    108.01,
+    105.89,
+    102.99,
+    99.47,
+    95.19,
+    90.52,
+    85.64,
+    80.83,
+    76.1,
+    71.2,
+    66.85,
+    62.91,
+    57.97,
+    55.2,
+    53.14,
+    51.67,
+    50.66,
+    49.44,
+    48.28,
+    46.79,
+    45.46,
+    44.72,
+    43.68,
+    42.71,
+    42.09,
+    41.3,
+    40.54,
+    39.62,
+    38.85
+   ],
+   "latest_year": 2024,
+   "latest": 38.8,
+   "change": {
+    "pct": -1.985084210395438,
+    "lo": -2.06766605972728,
+    "hi": -1.9024327235744765,
+    "start": 2015,
+    "end": 2024
+   }
+  },
+  "maternal_mortality": {
+   "label": "Maternal mortality ratio",
+   "unit": "per 100,000 live births",
+   "good": "down",
+   "years": [
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "values": [
+    636.24,
+    613.75,
+    586.92,
+    567.78,
+    544.31,
+    620.21,
+    588.88,
+    562.73,
+    532.0,
+    527.42,
+    511.72,
+    507.36,
+    486.49,
+    463.9,
+    447.78,
+    445.12,
+    433.38,
+    436.42,
+    428.75,
+    426.04,
+    433.57,
+    449.63,
+    474.92,
+    483.96,
+    498.31,
+    498.38,
+    494.75,
+    496.62,
+    485.12,
+    471.91,
+    453.39,
+    440.93,
+    427.56,
+    428.0,
+    414.88,
+    421.16,
+    420.85,
+    388.45,
+    378.8
+   ],
+   "latest_year": 2023,
+   "latest": 378.8,
+   "change": {
+    "pct": -2.02158913791457,
+    "lo": -2.5888902288280224,
+    "hi": -1.4509842089839964,
+    "start": 2014,
+    "end": 2023
+   }
+  },
+  "dtp3_coverage": {
+   "label": "DTP3 immunisation coverage",
+   "unit": "% of 1-year-olds",
+   "good": "up",
+   "years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "values": [
+    82.0,
+    80.0,
+    84.0,
+    73.0,
+    73.0,
+    76.0,
+    80.0,
+    81.0,
+    88.0,
+    88.0,
+    90.0,
+    96.0,
+    94.0,
+    87.0,
+    92.0,
+    89.0,
+    88.0,
+    81.0,
+    91.0,
+    93.0,
+    93.0,
+    95.0,
+    94.0,
+    93.0,
+    91.0,
+    88.0
+   ],
+   "latest_year": 2025,
+   "latest": 88.0,
+   "change": {
+    "pct": 0.5938384905787908,
+    "lo": -0.5780988798584241,
+    "hi": 1.779590092938288,
+    "start": 2016,
+    "end": 2025
+   }
+  }
+ },
+ "counties": {
+  "values": {
+   "Mombasa": {
+    "modern_fp": 42.1,
+    "anc4": 65.3,
+    "skilled_birth": 95.5,
+    "fully_vaccinated": 93.4,
+    "stunting": 13.5
+   },
+   "Kwale": {
+    "modern_fp": 34.6,
+    "anc4": 71.9,
+    "skilled_birth": 89.3,
+    "fully_vaccinated": 70.6,
+    "stunting": 22.7
+   },
+   "Kilifi": {
+    "modern_fp": 44.7,
+    "anc4": 77.3,
+    "skilled_birth": 84.5,
+    "fully_vaccinated": 89.8,
+    "stunting": 37
+   },
+   "Tana River": {
+    "modern_fp": 23.2,
+    "anc4": 61.2,
+    "skilled_birth": 59.2,
+    "fully_vaccinated": 73.5,
+    "stunting": 21.1
+   },
+   "Lamu": {
+    "modern_fp": 39.2,
+    "anc4": 70.5,
+    "skilled_birth": 92.5,
+    "fully_vaccinated": 72.3,
+    "stunting": 16.1
+   },
+   "Taita Taveta": {
+    "modern_fp": 64.5,
+    "anc4": 64.9,
+    "skilled_birth": 95.7,
+    "fully_vaccinated": 84.7,
+    "stunting": 19.2
+   },
+   "Garissa": {
+    "modern_fp": 11.1,
+    "anc4": 31.2,
+    "skilled_birth": 68.1,
+    "fully_vaccinated": 22.9,
+    "stunting": 9
+   },
+   "Wajir": {
+    "modern_fp": 2.8,
+    "anc4": 44.9,
+    "skilled_birth": 56.6,
+    "fully_vaccinated": 48.6,
+    "stunting": 12.4
+   },
+   "Mandera": {
+    "modern_fp": 1.8,
+    "anc4": 40.4,
+    "skilled_birth": 54.7,
+    "fully_vaccinated": 29.1,
+    "stunting": 20.5
+   },
+   "Marsabit": {
+    "modern_fp": 5.6,
+    "anc4": 67.1,
+    "skilled_birth": 68.7,
+    "fully_vaccinated": 68.8,
+    "stunting": 18.9
+   },
+   "Isiolo": {
+    "modern_fp": 28.7,
+    "anc4": 52.9,
+    "skilled_birth": 85,
+    "fully_vaccinated": 69.7,
+    "stunting": 14.1
+   },
+   "Meru": {
+    "modern_fp": 69.7,
+    "anc4": 45,
+    "skilled_birth": 90.9,
+    "fully_vaccinated": 81.9,
+    "stunting": 25.2
+   },
+   "Tharaka": {
+    "modern_fp": 67.9,
+    "anc4": 63.2,
+    "skilled_birth": 95.1,
+    "fully_vaccinated": 94.9,
+    "stunting": 20.5
+   },
+   "Embu": {
+    "modern_fp": 75.2,
+    "anc4": 62,
+    "skilled_birth": 96.3,
+    "fully_vaccinated": 90.7,
+    "stunting": 19.9
+   },
+   "Kitui": {
+    "modern_fp": 62.4,
+    "anc4": 68.2,
+    "skilled_birth": 86,
+    "fully_vaccinated": 72.5,
+    "stunting": 25.1
+   },
+   "Machakos": {
+    "modern_fp": 66.4,
+    "anc4": 76.9,
+    "skilled_birth": 95.3,
+    "fully_vaccinated": 87.8,
+    "stunting": 16.2
+   },
+   "Makueni": {
+    "modern_fp": 64.4,
+    "anc4": 75.7,
+    "skilled_birth": 92.1,
+    "fully_vaccinated": 82,
+    "stunting": 19.8
+   },
+   "Nyandarua": {
+    "modern_fp": 66.7,
+    "anc4": 60.6,
+    "skilled_birth": 98,
+    "fully_vaccinated": 94.9,
+    "stunting": 17.8
+   },
+   "Nyeri": {
+    "modern_fp": 70.5,
+    "anc4": 82.2,
+    "skilled_birth": 99.1,
+    "fully_vaccinated": 78.2,
+    "stunting": 12.5
+   },
+   "Kirinyaga": {
+    "modern_fp": 70.8,
+    "anc4": 67.6,
+    "skilled_birth": 97.3,
+    "fully_vaccinated": 87.3,
+    "stunting": 11.2
+   },
+   "Murang'a": {
+    "modern_fp": 67.3,
+    "anc4": 58.3,
+    "skilled_birth": 96.2,
+    "fully_vaccinated": 95.3,
+    "stunting": 10.1
+   },
+   "Kiambu": {
+    "modern_fp": 68.2,
+    "anc4": 66.8,
+    "skilled_birth": 98.2,
+    "fully_vaccinated": 87.8,
+    "stunting": 15.3
+   },
+   "Turkana": {
+    "modern_fp": 30.7,
+    "anc4": 57.7,
+    "skilled_birth": 52.6,
+    "fully_vaccinated": 60.1,
+    "stunting": 23
+   },
+   "West Pokot": {
+    "modern_fp": 23.2,
+    "anc4": 35,
+    "skilled_birth": 65.3,
+    "fully_vaccinated": 48.6,
+    "stunting": 33.5
+   },
+   "Samburu": {
+    "modern_fp": 25.4,
+    "anc4": 56.3,
+    "skilled_birth": 56.6,
+    "fully_vaccinated": 65.8,
+    "stunting": 31.4
+   },
+   "Trans Nzoia": {
+    "modern_fp": 65.4,
+    "anc4": 68.1,
+    "skilled_birth": 93.3,
+    "fully_vaccinated": 77.6,
+    "stunting": 21.3
+   },
+   "Uasin Gishu": {
+    "modern_fp": 62.7,
+    "anc4": 71.9,
+    "skilled_birth": 95.3,
+    "fully_vaccinated": 89.5,
+    "stunting": 14.2
+   },
+   "Elgeyo-Marakwet": {
+    "modern_fp": 59,
+    "anc4": 51.5,
+    "skilled_birth": 97.5,
+    "fully_vaccinated": 69.8,
+    "stunting": 21.8
+   },
+   "Nandi": {
+    "modern_fp": 60,
+    "anc4": 62.1,
+    "skilled_birth": 87.1,
+    "fully_vaccinated": 89.8,
+    "stunting": 15.1
+   },
+   "Baringo": {
+    "modern_fp": 47.7,
+    "anc4": 49.4,
+    "skilled_birth": 83,
+    "fully_vaccinated": 84.8,
+    "stunting": 21.2
+   },
+   "Laikipia": {
+    "modern_fp": 64.5,
+    "anc4": 65.5,
+    "skilled_birth": 92.6,
+    "fully_vaccinated": 83.7,
+    "stunting": 12.6
+   },
+   "Nakuru": {
+    "modern_fp": 66.6,
+    "anc4": 73.4,
+    "skilled_birth": 93.4,
+    "fully_vaccinated": 91.5,
+    "stunting": 18.5
+   },
+   "Narok": {
+    "modern_fp": 52.2,
+    "anc4": 55.3,
+    "skilled_birth": 70.1,
+    "fully_vaccinated": 74.9,
+    "stunting": 21.5
+   },
+   "Kajiado": {
+    "modern_fp": 57.3,
+    "anc4": 81.2,
+    "skilled_birth": 85.3,
+    "fully_vaccinated": 61.3,
+    "stunting": 14
+   },
+   "Kericho": {
+    "modern_fp": 60,
+    "anc4": 58.6,
+    "skilled_birth": 92.3,
+    "fully_vaccinated": 84.7,
+    "stunting": 19.3
+   },
+   "Bomet": {
+    "modern_fp": 57.8,
+    "anc4": 53.3,
+    "skilled_birth": 88.2,
+    "fully_vaccinated": 83.9,
+    "stunting": 22.1
+   },
+   "Kakamega": {
+    "modern_fp": 63.4,
+    "anc4": 73.3,
+    "skilled_birth": 95.7,
+    "fully_vaccinated": 90.7,
+    "stunting": 11.5
+   },
+   "Vihiga": {
+    "modern_fp": 60.1,
+    "anc4": 79.4,
+    "skilled_birth": 97.2,
+    "fully_vaccinated": 95.9,
+    "stunting": 16.6
+   },
+   "Bungoma": {
+    "modern_fp": 63.7,
+    "anc4": 72.5,
+    "skilled_birth": 87.2,
+    "fully_vaccinated": 88.2,
+    "stunting": 19
+   },
+   "Busia": {
+    "modern_fp": 55.4,
+    "anc4": 70.7,
+    "skilled_birth": 87.6,
+    "fully_vaccinated": 81.9,
+    "stunting": 15
+   },
+   "Siaya": {
+    "modern_fp": 42.9,
+    "anc4": 65.1,
+    "skilled_birth": 94.9,
+    "fully_vaccinated": 88.1,
+    "stunting": 19.2
+   },
+   "Kisumu": {
+    "modern_fp": 56.6,
+    "anc4": 63.3,
+    "skilled_birth": 97.9,
+    "fully_vaccinated": 78.9,
+    "stunting": 9.1
+   },
+   "Homa Bay": {
+    "modern_fp": 54.3,
+    "anc4": 68.8,
+    "skilled_birth": 91.2,
+    "fully_vaccinated": 75.8,
+    "stunting": 12.5
+   },
+   "Migori": {
+    "modern_fp": 54.7,
+    "anc4": 58.5,
+    "skilled_birth": 92.6,
+    "fully_vaccinated": 85.6,
+    "stunting": 14.8
+   },
+   "Kisii": {
+    "modern_fp": 63.5,
+    "anc4": 62.7,
+    "skilled_birth": 93.5,
+    "fully_vaccinated": 89.7,
+    "stunting": 16.3
+   },
+   "Nyamira": {
+    "modern_fp": 64.8,
+    "anc4": 65.8,
+    "skilled_birth": 92.6,
+    "fully_vaccinated": 82.7,
+    "stunting": 13.5
+   },
+   "Nairobi": {
+    "modern_fp": 56.2,
+    "anc4": 80.5,
+    "skilled_birth": 99.4,
+    "fully_vaccinated": 77.2,
+    "stunting": 11.1
+   }
+  },
+  "indicators": [
+   {
+    "key": "fully_vaccinated",
+    "label": "Children fully vaccinated (12 to 23 months)",
+    "good": "up",
+    "dhs_id": "CH_VACC_C_BAS",
+    "national": 80.1,
+    "best": [
+     "Vihiga",
+     95.9
+    ],
+    "worst": [
+     "Garissa",
+     22.9
+    ],
+    "spread": 73.0
+   },
+   {
+    "key": "anc4",
+    "label": "Women with 4+ antenatal visits",
+    "good": "up",
+    "dhs_id": "RH_ANCN_W_N4P",
+    "national": 66,
+    "best": [
+     "Nyeri",
+     82.2
+    ],
+    "worst": [
+     "Garissa",
+     31.2
+    ],
+    "spread": 51.0
+   },
+   {
+    "key": "skilled_birth",
+    "label": "Births assisted by a skilled provider",
+    "good": "up",
+    "dhs_id": "RH_DELA_C_SKP",
+    "national": 89.3,
+    "best": [
+     "Nairobi",
+     99.4
+    ],
+    "worst": [
+     "Turkana",
+     52.6
+    ],
+    "spread": 46.8
+   },
+   {
+    "key": "modern_fp",
+    "label": "Married women using modern contraception",
+    "good": "up",
+    "dhs_id": "FP_CUSM_W_MOD",
+    "national": 56.9,
+    "best": [
+     "Embu",
+     75.2
+    ],
+    "worst": [
+     "Mandera",
+     1.8
+    ],
+    "spread": 73.4
+   },
+   {
+    "key": "stunting",
+    "label": "Children under 5 stunted",
+    "good": "down",
+    "dhs_id": "CN_NUTS_C_HA2",
+    "national": 17.6,
+    "best": [
+     "Garissa",
+     9
+    ],
+    "worst": [
+     "Kilifi",
+     37
+    ],
+    "spread": 28
+   }
+  ],
+  "national": {
+   "modern_fp": 56.9,
+   "anc4": 66,
+   "skilled_birth": 89.3,
+   "fully_vaccinated": 80.1,
+   "stunting": 17.6
+  },
+  "corr": {
+   "keys": [
+    "fully_vaccinated",
+    "anc4",
+    "skilled_birth",
+    "modern_fp",
+    "stunting"
+   ],
+   "matrix": [
+    [
+     1.0,
+     0.59,
+     0.74,
+     0.78,
+     -0.09
+    ],
+    [
+     0.59,
+     1.0,
+     0.55,
+     0.52,
+     -0.19
+    ],
+    [
+     0.74,
+     0.55,
+     1.0,
+     0.83,
+     -0.38
+    ],
+    [
+     0.78,
+     0.52,
+     0.83,
+     1.0,
+     -0.19
+    ],
+    [
+     -0.09,
+     -0.19,
+     -0.38,
+     -0.19,
+     1.0
+    ]
+   ]
+  },
+  "priority": [
+   {
+    "county": "Mandera",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "Narok",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "Samburu",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "Tana River",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "Turkana",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "West Pokot",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 5
+   },
+   {
+    "county": "Baringo",
+    "behind": [
+     "anc4",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 4
+   },
+   {
+    "county": "Garissa",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp"
+    ],
+    "count": 4
+   },
+   {
+    "county": "Isiolo",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp"
+    ],
+    "count": 4
+   },
+   {
+    "county": "Marsabit",
+    "behind": [
+     "fully_vaccinated",
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 4
+   },
+   {
+    "county": "Wajir",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "skilled_birth",
+     "modern_fp"
+    ],
+    "count": 4
+   },
+   {
+    "county": "Bomet",
+    "behind": [
+     "anc4",
+     "skilled_birth",
+     "stunting"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Elgeyo-Marakwet",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "stunting"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Kilifi",
+    "behind": [
+     "skilled_birth",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Kisumu",
+    "behind": [
+     "fully_vaccinated",
+     "anc4",
+     "modern_fp"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Kitui",
+    "behind": [
+     "fully_vaccinated",
+     "skilled_birth",
+     "stunting"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Kwale",
+    "behind": [
+     "fully_vaccinated",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 3
+   },
+   {
+    "county": "Siaya",
+    "behind": [
+     "anc4",
+     "modern_fp",
+     "stunting"
+    ],
+    "count": 3
+   }
+  ]
+ }
+}
