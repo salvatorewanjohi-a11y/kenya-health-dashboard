@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -34,7 +34,7 @@
   header p { margin: 0; color: var(--text-secondary); max-width: 820px; }
   h2 { font-size: 18px; margin: 34px 0 4px; }
   .lede { color: var(--text-secondary); margin: 0 0 14px; max-width: 860px; }
-  .card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
+  .card { min-width: 0; overflow: hidden; background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 14px 16px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
   .tile .k { color: var(--text-secondary); font-size: 13px; }
   .tile .v { font-size: 30px; font-weight: 650; margin: 2px 0; }
@@ -225,6 +225,12 @@ const label = Object.fromEntries(IND.map(m => [m.key, short[m.key]]));
 document.getElementById('priority').innerHTML = `<table><thead><tr><th>County</th><th class="num">Behind on</th><th>Indicators</th></tr></thead><tbody>
   ${CI.priority.map(p => `<tr><td>${p.county}</td><td class="num">${p.count} of 5</td><td>${p.behind.map(b => `<span class="pill">${label[b]}</span>`).join('')}</td></tr>`).join('')}
   </tbody></table>`;
+
+// resize every chart to its card whenever the card changes size (fonts, scrollbars, window)
+const ro = new ResizeObserver(entries => entries.forEach(e => {
+  if (e.target.classList.contains('js-plotly-plot')) Plotly.Plots.resize(e.target);
+}));
+document.querySelectorAll('.js-plotly-plot').forEach(el => ro.observe(el));
 </script>
 </body>
 </html>
